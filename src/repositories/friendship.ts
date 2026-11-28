@@ -18,3 +18,23 @@ export async function existsBetween(userId: string, otherUserId: string) {
     ],
   });
 }
+
+export async function findAllByUserId(userId: string) {
+  return Friendship.find({
+    $or: [
+      { user1Id: userId },
+      { user2Id: userId },
+    ],
+  })
+    .populate("user1Id", "username displayName avatar")
+    .populate("user2Id", "username displayName avatar");
+}
+
+export async function remove(userId: string, friendId: string) {
+  return Friendship.findOneAndDelete({
+    $or: [
+      { user1Id: userId, user2Id: friendId },
+      { user1Id: friendId, user2Id: userId },
+    ],
+  });
+}
