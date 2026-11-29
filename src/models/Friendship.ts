@@ -21,5 +21,10 @@ const friendshipSchema = new Schema<IFriendship>(
   { timestamps: true }
 );
 
+friendshipSchema.index(
+  { user1Id: 1, user2Id: 1 },
+  { unique: true }
+);
+
 const Friendship = model<IFriendship>("Friendship", friendshipSchema);
 export default Friendship;

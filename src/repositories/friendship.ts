@@ -4,7 +4,13 @@ import { type ClientSession } from "mongoose";
 
 
 export async function create(user1Id: string, user2Id: string, session?: ClientSession) {
-  const friendship = new Friendship({ user1Id, user2Id });
+  const [firstId, secondId] = [user1Id, user2Id].sort();
+
+  const friendship = new Friendship({
+    user1Id: firstId,
+    user2Id: secondId,
+  });
+
   return session
     ? friendship.save({ session })
     : friendship.save();
